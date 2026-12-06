@@ -1,3 +1,16 @@
+const messageButton = document.getElementById("messageButton");
+const welcomeMessage = document.getElementById("welcomeMessage");
+
+if (messageButton && welcomeMessage) {
+    messageButton.addEventListener("click", function () {
+        welcomeMessage.textContent =
+        "Thanks for visiting! Welcome to Brandon's website.";
+ });
+}
+  
+
+
+
 const quizForm = document.getElementById("steelers-quiz");
 const resultsBox = document.getElementById("quiz-results");
 
