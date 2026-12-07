@@ -13,8 +13,8 @@ if (messageButton && welcomeMessage) {
  if (mailingForm && mailingStatus) {
     mailingForm.addEventListener("submit",  (event) => {
         event.preventDefault();
-        mailingStatus.textContent = "Thanks for joing the mailing list!";
-        mailingForm.requestFullscreen();
+        mailingStatus.textContent = "Thanks for joining the mailing list!";
+        mailingForm.reset();
     });
  }
 
@@ -24,8 +24,8 @@ if (messageButton && welcomeMessage) {
  if (registrationForm && registrationStatus) {
     registrationForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        registrationStatus.textContent = "Your registration has been recieved!";
-        registrationForm.requestFullscreen();
+        registrationStatus.textContent = "Your registration has been received!";
+        registrationForm.reset();
     });
  }
 
@@ -39,18 +39,20 @@ const correctAnswers = {
  q3: "b"
 };
 
-quizForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+if (quizForm && resultsBox) {
+    quizForm.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    let score = 0;
-    const totalQuestions = 3;
+        let score = 0;
+        const totalQuestions = 3;
 
-    for (let question in correctAnswers) {
-        const selectedOption = document.querySelector(`input[name="${question}"]:checked`);
-        if (selectedOption && selectedOption.value === correctAnswers[question]) {
-            score++;
+        for (let question in correctAnswers) {
+            const selectedOption = quizForm.querySelector(`input[name="${question}"]:checked`);
+            if (selectedOption && selectedOption.value === correctAnswers[question]) {
+                score++;
+            }
         }
-    }
 
-    resultsBox.innerHTML = `<p><strong>You scored ${score} out of ${totalQuestions}!</strong></p>`;
-});
+        resultsBox.innerHTML = `<p><strong>You scored ${score} out of ${totalQuestions}!</strong></p>`;
+    });
+}

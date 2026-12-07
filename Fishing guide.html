@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Midwest Fishing Life</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
     <header>
@@ -46,19 +46,21 @@
     <form id="mailing-list-form">
      <fieldset>
         <legend>Join the club mailing list</legend>
-     <ol>
-        <li>
-            <label for="mailinglist">Mailing List</label>
-
-             <option value="question">Would like to be apart of the clubs mailing list?</option>
-             <li>
+        <ol>
+            <li>
+                <label for="mailinglist">Would you like to join the club mailing list?</label>
+                <input type="checkbox" name="mailinglist" id="mailinglist" value="yes">
+            </li>
+            <li>
                 <label for="firstlast">Full Name:</label>
-                <input type="text" name="fullname" id="firstlast"></li>
+                <input type="text" name="fullname" id="firstlast" required>
+            </li>
             <li>
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email"></li>
-            </ol>
-    <button type="submit" value="submit">
+                <input type="email" id="email" name="email" required>
+            </li>
+        </ol>
+        <button type="submit">Join Mailing List</button>
     </fieldset>
 </form>
 <p id="mailing-list-status" aria-live="polite"></p>
@@ -105,40 +107,42 @@
 <section>
     <h2>Register Here</h2>
 
-    <form id=" event-registration-form>"
+    <form id="event-registration-form">
         <label for="fullname">Full Name:</label>
-        <input type="text" id="fullname" name="fullname"
+        <input type="text" id="fullname" name="fullname" required>
 
-        <label for="event"> Choose an Event:</label>
-        <select id="event" name="event">
+        <label for="event">Choose an Event:</label>
+        <select id="event" name="event" required>
+            <option value="">Select an event</option>
             <option value="club meeting 1">Club Meeting 1</option>
             <option value="club meeting 2">Club meeting 2</option>
             <option value="annual fishing trip">Annual Fishing Trip</option>
             <option value="all">All</option>
         </select>
-        <p>Preferred Contact Method:</p>
 
-        <input type="radio" id="contact-email" name="contact-method" value="email">
+        <fieldset>
+            <legend>Preferred Contact Method:</legend>
+            <input type="radio" id="contact-email" name="contact-method" value="email" required>
+            <label for="contact-email">Email</label>
+            <input type="radio" id="contact-phone" name="contact-method" value="phone">
+            <label for="contact-phone">Phone</label>
+        </fieldset>
 
-        <label for="contact-email">Email</label>
+        <label for="registration-email">Email:</label>
+        <input type="email" id="registration-email" name="email">
 
-        <input type="radio" id="contact-phone" name="contact-method" value="phone"
+        <label for="registration-phone">Phone:</label>
+        <input type="tel" id="registration-phone" name="phone">
 
-        <label for="contact-phone">Phone</label>
-        <input type="text" id="contact-phone" name="contact-phone"</label>
-    <br>
+        <label for="messages">Message:</label>
+        <textarea id="messages" name="messages"></textarea>
 
-    <label for="messages">messages</label>
-    <textarea id="messages" name="messages"></textarea>
-
-    <button type="submit">Register</button>
-</form>
+        <button type="submit">Register</button>
+    </form>
 <p id="registration-status" aria-live="polite"></p>
  </section>
 </main>
 
-
-</main>
 <footer>
     <p>Page Created by Brandon Plumb</p>
 </footer>
