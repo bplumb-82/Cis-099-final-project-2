@@ -7,8 +7,27 @@ if (messageButton && welcomeMessage) {
         "Thanks for visiting! Welcome to Brandon's website.";
  });
 }
-  
+ const mailingForm = document.getElementById("mailing-list-form");
+ const mailingStatus = document.getElementById("mailing-list-status");
 
+ if (mailingForm && mailingStatus) {
+    mailingForm.addEventListener("submit",  (event) => {
+        event.preventDefault();
+        mailingStatus.textContent = "Thanks for joing the mailing list!";
+        mailingForm.requestFullscreen();
+    });
+ }
+
+ const registrationForm = document.getElementById("event-registration-form");
+ const registrationStatus = document.getElementById("registration-status");
+
+ if (registrationForm && registrationStatus) {
+    registrationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        registrationStatus.textContent = "Your registration has been recieved!";
+        registrationForm.requestFullscreen();
+    });
+ }
 
 
 const quizForm = document.getElementById("steelers-quiz");
