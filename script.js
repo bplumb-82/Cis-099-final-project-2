@@ -4,8 +4,8 @@ const welcomeMessage = document.getElementById("welcomeMessage");
 if (messageButton && welcomeMessage) {
     messageButton.addEventListener("click", function () {
         welcomeMessage.textContent =
-        "Thanks for visiting! Welcome to Brandon's website.";
- });
+            "Thanks for visiting! Welcome to Brandon's website.";
+    });
 }
  const mailingForm = document.getElementById("mailing-list-form");
  const mailingStatus = document.getElementById("mailing-list-status");
