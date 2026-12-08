@@ -13,8 +13,8 @@ if (messageButton && welcomeMessage) {
  if (mailingForm && mailingStatus) {
     mailingForm.addEventListener("submit",  (event) => {
         event.preventDefault();
-        mailingStatus.textContent = "Thanks for joining the mailing list!";
-        mailingForm.reset();
+        mailingStatus.textContent = "You are on the mailing list!";
+       
     });
  }
 
@@ -24,8 +24,8 @@ if (messageButton && welcomeMessage) {
  if (registrationForm && registrationStatus) {
     registrationForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        registrationStatus.textContent = "Your registration has been received!";
-        registrationForm.reset();
+        registrationStatus.textContent = "Thanks! We will see you st the event!";
+       
     });
  }
 
