@@ -43,6 +43,14 @@ section{
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
 }
 
+#knots img {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 0 auto;
+}
+
 h2{
     margin-top: 0;
     color: #ffb612;
